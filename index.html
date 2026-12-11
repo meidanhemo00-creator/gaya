@@ -470,14 +470,14 @@ footer img{height:26px;width:auto}
     <div>
       <span class="label rv">Prices</span>
       <h2 class="rv d1">מחירון</h2>
-      <p class="lead rv d1">אותו מחיר לכל הטיפולים, כולל דיקור סיני.</p>
+      <p class="lead rv d1">מחיר אחיד לכל הטיפולים, כולל דיקור סיני.</p>
       <div class="plist rv d2" id="plist">
-        <button class="prow" data-n="1" aria-pressed="false"><span class="t">טיפול של שעה</span><span class="v">200<i>₪</i></span></button>
-        <button class="prow" data-n="3" aria-pressed="true"><span class="t">כרטיסיה, 3 טיפולים<small>180 ₪ לטיפול</small></span><span class="v">540<i>₪</i></span></button>
-        <button class="prow" data-n="5" aria-pressed="false"><span class="t">כרטיסיה, 5 טיפולים<small>175 ₪ לטיפול</small></span><span class="v">875<i>₪</i></span></button>
+        <button class="prow" data-n="1" aria-pressed="false"><span class="t">טיפול יחיד<small>60 דקות</small></span><span class="v">200<i>₪</i></span></button>
+        <button class="prow" data-n="3" aria-pressed="true"><span class="t">כרטיסיית 3 טיפולים<small>180 ₪ לטיפול</small></span><span class="v">540<i>₪</i></span></button>
+        <button class="prow" data-n="5" aria-pressed="false"><span class="t">כרטיסיית 5 טיפולים<small>175 ₪ לטיפול</small></span><span class="v">875<i>₪</i></span></button>
       </div>
-      <p class="pnote rv d2">בדיקור סיני, המפגש הראשון נמשך שעה וחצי וכולל תשאול מקיף על כל מערכות הגוף.</p>
-      <div class="perks rv d3"><span>אפשר לקבל החזרים מחברות הביטוח</span><span>אפשר להשתמש בכספי מענקי המילואים</span></div>
+      <p class="pnote rv d2">בדיקור סיני, המפגש הראשון נמשך כשעה וחצי וכולל תשאול ואבחון מקיפים של כל מערכות הגוף.</p>
+      <div class="perks rv d3"><span>החזר מחברות הביטוח, בהתאם לפוליסה</span><span>מימוש כספי מענקי המילואים</span></div>
     </div>
     <div class="pcard-wrap rv d2">
       <div class="pcard" aria-hidden="true">
@@ -485,7 +485,7 @@ footer img{height:26px;width:auto}
         <h3 id="pcTitle">כרטיסיה של 3</h3>
         <div class="per" id="pcPer">180 ₪ לטיפול</div>
         <div class="holes" id="holes"></div>
-        <div class="foot"><span class="save" id="pcSave">חוסכת 60 ₪</span><span class="big" id="pcBig">540<i>₪</i></span></div>
+        <div class="foot"><span class="save" id="pcSave">חיסכון של 60 ₪</span><span class="big" id="pcBig">540<i>₪</i></span></div>
       </div>
       <div class="pcta"><a class="btn btn-main" id="pcBtn" target="_blank" rel="noopener" href="https://wa.me/972542254120">לרכישת הכרטיסיה</a></div>
     </div>
@@ -609,9 +609,9 @@ Object.values(T).forEach((t,i)=>{
 });
 
 /* prices */
-const P={1:{t:'טיפול אחד',per:'שעה של טיפול',price:200,save:'',btn:'לקביעת טיפול',msg:'היי גאיה, אשמח לקבוע טיפול'},
-         3:{t:'כרטיסיה של 3',per:'180 ₪ לטיפול',price:540,save:'חוסכת 60 ₪',btn:'לרכישת הכרטיסיה',msg:'היי גאיה, אשמח לרכוש כרטיסיה של 3 טיפולים'},
-         5:{t:'כרטיסיה של 5',per:'175 ₪ לטיפול',price:875,save:'חוסכת 125 ₪',btn:'לרכישת הכרטיסיה',msg:'היי גאיה, אשמח לרכוש כרטיסיה של 5 טיפולים'}};
+const P={1:{t:'טיפול יחיד',per:'שעה של טיפול',price:200,save:'',btn:'לקביעת טיפול',msg:'היי גאיה, אשמח לקבוע טיפול'},
+         3:{t:'כרטיסיה של 3',per:'180 ₪ לטיפול',price:540,save:'חיסכון של 60 ₪',btn:'לרכישת הכרטיסיה',msg:'היי גאיה, אשמח לרכוש כרטיסיה של 3 טיפולים'},
+         5:{t:'כרטיסיה של 5',per:'175 ₪ לטיפול',price:875,save:'חיסכון של 125 ₪',btn:'לרכישת הכרטיסיה',msg:'היי גאיה, אשמח לרכוש כרטיסיה של 5 טיפולים'}};
 const holes=document.getElementById('holes');
 function pick(n){
   const d=P[n];document.querySelectorAll('.prow').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==n?'true':'false'));
