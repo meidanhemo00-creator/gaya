@@ -640,11 +640,11 @@ giftBtn.onclick=async()=>{
   if(!gEmail.checkValidity()||!gEmail.value.trim()){gEmail.focus();gStatus.textContent='נא למלא כתובת מייל תקינה.';return}
   giftBtn.disabled=true;gStatus.textContent='שולחת...';
   try{
-    const r=await fetch('https://formsubmit.co/ajax/zivgaya@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
-      _subject:'הזמנת שובר מתנה: '+gType.value,_template:'table',_captcha:'false',_replyto:gEmail.value.trim(),
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
+      access_key:'37a00bb0-d9ac-4a26-b197-395e37e8094d',subject:'הזמנת שובר מתנה: '+gType.value,from_name:'אתר gaya',replyto:gEmail.value.trim(),
       'סוג השובר':gType.value,'עבור':gTo.value.trim(),'מאת':gFrom.value.trim(),'טלפון':gPhone.value.trim(),'מייל':gEmail.value.trim(),'ברכה':gMsg.value.trim()||'-'})});
     const j=await r.json().catch(()=>({}));
-    if(!r.ok||j.success==='false'||j.success===false)throw 0;
+    if(!r.ok||j.success!==true)throw 0;
     gStatus.textContent='ההזמנה התקבלה, תודה! אחזור אלייך בהקדם עם פרטי התשלום.';
     [gTo,gFrom,gPhone,gEmail,gMsg].forEach(el=>el.value='');syncCard();
   }catch(e){
