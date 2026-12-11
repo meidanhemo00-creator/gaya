@@ -7,10 +7,13 @@
 <meta name="description" content="קליניקה לטיפולי מגע לנשים בלבד במגדל העמק. שיאצו, עיסוי שוודי, עיסוי הריון, עיסוי רפואי משולב וכוסות רוח עם גאיה ברנדין.">
 <meta name="theme-color" content="#F6F1EA">
 <link rel="icon" href="img/logo-brown.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/telaviv-modernist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/telaviv-brutalist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"TelAviv Modernist";src:url(fonts/telaviv-modernist.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"TelAviv Modernist";src:url(fonts/telaviv-modernist-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"TelAviv Brutalist";src:url(fonts/telaviv-brutalist.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"TelAviv Brutalist";src:url(fonts/telaviv-brutalist-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
   --paper:#F6F1EA;
   --cream:#FBF8F3;
@@ -23,20 +26,21 @@
   --text:#5E4D3E;
   --soft:#8E7C6B;
   --line:rgba(59,42,28,.14);
-  --font:"IBM Plex Sans Hebrew", system-ui, sans-serif;
+  --font:"TelAviv Modernist", system-ui, sans-serif;
+  --display:"TelAviv Brutalist", "TelAviv Modernist", system-ui, sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);
   --pad:clamp(20px,5vw,72px);
   --sec:clamp(72px,9vw,130px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.8;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--paper);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.8;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h1,h2,h3{color:var(--cocoa);font-weight:200;line-height:1.14;letter-spacing:-.01em;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--display);color:var(--cocoa);font-weight:400;line-height:1.14;letter-spacing:-.01em;text-wrap:balance}
 h2{font-size:clamp(34px,4.4vw,62px)}
-b,strong{font-weight:500}
+b,strong{font-weight:700}
 p{text-wrap:pretty}
 .wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
 .label{display:block;direction:ltr;font-size:11px;font-weight:400;letter-spacing:.34em;text-transform:uppercase;color:var(--clay-d);margin-bottom:18px}
@@ -78,7 +82,7 @@ p{text-wrap:pretty}
 .intro{position:absolute;inset:0 0 auto 0;padding-top:clamp(96px,13vh,130px);text-align:center;z-index:3;will-change:opacity,transform}
 .intro .label{margin-bottom:16px}
 .intro .logo{width:clamp(170px,17vw,250px);margin:0 auto 12px}
-.intro h1{font-size:clamp(20px,1.9vw,26px);font-weight:300;color:var(--cocoa)}
+.intro h1{font-size:clamp(20px,1.9vw,26px);font-weight:400;color:var(--cocoa)}
 .frame{position:absolute;z-index:2;overflow:hidden;will-change:top,left,width,height,border-radius;box-shadow:0 30px 60px -30px rgba(59,42,28,.35)}
 .frame img{position:absolute;inset:0;object-position:50% 62%;transform:scale(1.08);transition:transform 2.6s var(--ease)}
 .frame.ready img{transform:scale(1)}
@@ -105,7 +109,7 @@ p{text-wrap:pretty}
 
 /* manifesto */
 .manifesto{padding:var(--sec) 0;text-align:center}
-.manifesto p{font-size:clamp(28px,3.8vw,56px);font-weight:200;line-height:1.5;color:var(--cocoa);max-width:20ch;margin:0 auto}
+.manifesto p{font-family:var(--display);font-size:clamp(28px,3.8vw,56px);font-weight:400;line-height:1.5;color:var(--cocoa);max-width:20ch;margin:0 auto}
 .pill{display:inline-block;width:2em;height:1em;border-radius:999px;overflow:hidden;vertical-align:-.12em;margin:0 .08em}
 .pill.r{width:1em}
 .manifesto .w{opacity:.18;transition:opacity .5s var(--ease)}
@@ -122,7 +126,7 @@ p{text-wrap:pretty}
 .pc{text-align:right;display:flex;align-items:center;gap:18px;padding:24px 18px;border-bottom:1px solid var(--line);transition:background .4s,color .4s,padding .4s var(--ease)}
 .pc:hover{background:var(--latte)}
 .pc .num{font-size:12px;letter-spacing:.12em;color:var(--clay-d);direction:ltr;flex:none;width:22px}
-.pc span.t{flex:1;font-size:clamp(17px,1.5vw,20px);font-weight:300;line-height:1.5;color:var(--cocoa)}
+.pc span.t{flex:1;font-size:clamp(17px,1.5vw,20px);font-weight:400;line-height:1.5;color:var(--cocoa)}
 .pc .box{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(59,42,28,.3);display:grid;place-items:center;transition:all .35s}
 .pc .box svg{width:12px;height:12px;opacity:0;transition:opacity .2s}
 .pc[aria-pressed="true"]{margin:4px 0;background:var(--latte);padding-right:26px;border-radius:14px;border-bottom-color:transparent}
@@ -167,7 +171,7 @@ p{text-wrap:pretty}
 .ar .ph img{transition:transform 1.4s var(--ease)}
 .ar:hover .ph img{transform:scale(1.06)}
 .ar:nth-child(even){margin-top:28px}
-.ar h3{font-size:24px;font-weight:300}
+.ar h3{font-size:24px;font-weight:400}
 .ar .for{display:block;font-size:14px;color:var(--clay-d);margin:4px 0 8px}
 .ar p{font-size:14px;line-height:1.7}
 .ar .go{display:inline-block;margin-top:12px;font-size:14px;color:var(--cocoa);border-bottom:1px solid var(--clay);padding-bottom:1px;opacity:0;transform:translateY(6px);transition:all .4s var(--ease)}
@@ -184,7 +188,7 @@ p{text-wrap:pretty}
 .cup .page>*{max-width:520px}
 .cup h2{color:var(--cream);margin-bottom:20px}
 .cup .label{color:#E6C9A4}
-.cup blockquote{font-size:clamp(22px,2vw,28px);font-weight:200;line-height:1.45;color:var(--cream);margin:16px 0 22px}
+.cup blockquote{font-family:var(--display);font-size:clamp(22px,2vw,28px);font-weight:400;line-height:1.45;color:var(--cream);margin:16px 0 22px}
 .facts{display:grid;gap:10px}
 .facts div{border:1px solid rgba(251,248,243,.15);border-radius:16px;padding:14px 18px;font-size:15px}
 .facts b{display:block;color:var(--cream);font-weight:400}
@@ -200,7 +204,7 @@ p{text-wrap:pretty}
 .steps.in .step:nth-child(2) .n{transition-delay:.7s}.steps.in .step:nth-child(3) .n{transition-delay:1.3s}.steps.in .step:nth-child(4) .n{transition-delay:1.9s}
 .step{text-align:center;position:relative}
 .step .n{width:48px;height:48px;border-radius:50%;background:var(--paper);border:1px solid rgba(59,42,28,.3);display:grid;place-items:center;margin:0 auto 18px;font-size:13px;letter-spacing:.1em;color:var(--cocoa);direction:ltr}
-.step h3{font-size:22px;font-weight:300;margin-bottom:6px}
+.step h3{font-size:22px;font-weight:400;margin-bottom:6px}
 .step p{font-size:15px;max-width:24ch;margin:0 auto}
 
 /* gallery */
@@ -230,7 +234,7 @@ p{text-wrap:pretty}
 .card .top{display:flex;justify-content:space-between;align-items:center}
 .card .top img{height:24px;width:auto}
 .card .top span{font-size:9px;letter-spacing:.3em;color:var(--clay-d);direction:ltr}
-.card h4{font-weight:200;font-size:32px;color:var(--cocoa);margin:18px 0 2px;line-height:1.1}
+.card h4{font-weight:400;font-size:32px;color:var(--cocoa);margin:18px 0 2px;line-height:1.1}
 .card .sub{font-size:13px;color:var(--soft)}
 .card .lines{margin-top:16px;display:grid;gap:10px}
 .card .lines div{display:flex;gap:10px;align-items:baseline;font-size:13px;color:var(--soft)}
@@ -243,9 +247,9 @@ p{text-wrap:pretty}
 .faq h2{font-size:clamp(32px,3.4vw,46px)}
 .faq details{border-bottom:1px solid var(--line);padding:22px 0}
 .faq details:first-child{border-top:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-size:clamp(18px,1.6vw,21px);color:var(--cocoa);font-weight:300}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-size:clamp(18px,1.6vw,21px);color:var(--cocoa);font-weight:400}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:26px;font-weight:200;line-height:1;color:var(--clay-d);transition:transform .4s var(--ease);flex:none}
+.faq summary::after{content:"+";font-size:26px;font-weight:400;line-height:1;color:var(--clay-d);transition:transform .4s var(--ease);flex:none}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{margin-top:10px;max-width:60ch}
 
