@@ -30,6 +30,7 @@
   --sec:clamp(72px,9vw,130px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
+main img:not([src*="logo"]):not([src*="herbs"]){filter:saturate(.72) brightness(1.07) contrast(.93)}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;width:100%;height:100%;object-fit:cover}
@@ -176,19 +177,19 @@ p{text-wrap:pretty}
 .treat .note{text-align:center;margin-top:44px;color:var(--soft)}
 
 /* cupping */
-.cup{background:var(--deep);color:rgba(251,248,243,.78)}
+.cup{background:linear-gradient(165deg,#F7F0E6 0%,#EEE1CF 55%,#E6D3BC 100%);color:var(--text)}
 .cup .grid{display:grid;grid-template-columns:1fr 1fr;min-height:90vh}
 .cup .img{position:relative;overflow:hidden;min-height:520px}
 .cup .img img{position:absolute;inset:0;clip-path:inset(10% 16% 0 16% round 999px 999px 0 0);transform:scale(1.1);transition:clip-path 1.8s var(--ease),transform 2.2s var(--ease)}
 .cup .img.in img{clip-path:inset(0 0 0 0 round 0);transform:none}
 .cup .page{padding:clamp(56px,7vw,110px) var(--pad);display:flex;flex-direction:column;justify-content:center}
 .cup .page>*{max-width:520px}
-.cup h2{color:var(--cream);margin-bottom:20px}
-.cup .label{color:#E6C9A4}
-.cup blockquote{font-family:var(--display);font-size:clamp(22px,2vw,28px);font-weight:400;line-height:1.3;color:var(--cream);margin:16px 0 22px}
+.cup h2{color:var(--cocoa);margin-bottom:20px}
+.cup .label{color:var(--clay-d)}
+.cup blockquote{font-family:var(--display);font-size:clamp(22px,2vw,28px);font-weight:400;line-height:1.3;color:var(--cocoa);margin:16px 0 22px}
 .facts{display:grid;gap:10px}
-.facts div{border:1px solid rgba(251,248,243,.15);border-radius:16px;padding:14px 18px;font-size:15px}
-.facts b{display:block;color:var(--cream);font-weight:400}
+.facts div{border:1px solid rgba(59,42,28,.14);background:rgba(251,248,243,.45);border-radius:16px;padding:14px 18px;font-size:15px}
+.facts b{display:block;color:var(--cocoa);font-weight:700}
 
 /* ritual */
 .ritual{padding:var(--sec) 0}
@@ -231,8 +232,8 @@ p{text-wrap:pretty}
 .prow[aria-pressed="true"]{background:var(--latte);padding-inline:16px}
 .pnote{margin-top:20px;font-size:15px;color:var(--text);padding-right:14px;border-right:2px solid var(--clay)}
 .perks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.perks span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--cocoa);color:var(--cream);font-size:14px}
-.perks span::before{content:"";width:6px;height:6px;border-radius:50%;background:#E6C9A4}
+.perks span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#F4EADD,#E8D7C2);border:1px solid rgba(59,42,28,.12);color:var(--cocoa);font-size:14px}
+.perks span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--clay)}
 .pcard-wrap{position:relative;max-width:460px;width:100%;margin:0 auto}
 .pcard{position:relative;background:radial-gradient(120% 90% at 100% 0%,#FBF3E8 0%,rgba(251,243,232,0) 55%),linear-gradient(150deg,#FBF6EF 0%,#F3E7D8 50%,#E6CFB3 100%);color:var(--cocoa);border-radius:22px;padding:30px 30px 26px;box-shadow:0 50px 80px -40px rgba(120,80,45,.35),inset 0 1px 0 rgba(255,255,255,.6);transform:rotate(3deg);transition:transform .9s var(--ease)}
 .pcard:hover{transform:rotate(0) translateY(-6px)}
@@ -261,7 +262,7 @@ p{text-wrap:pretty}
 .gform{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 26px;max-width:460px}
 .gform label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
 .gform .full{grid-column:1/-1}
-.gform input,.gform textarea{font:inherit;font-size:16px;color:var(--cocoa);background:var(--cream);border:1px solid rgba(59,42,28,.22);border-radius:10px;padding:10px 12px;resize:none}
+.gform input,.gform textarea,.gform select{font:inherit;font-size:16px;color:var(--cocoa);background:var(--cream);border:1px solid rgba(59,42,28,.22);border-radius:10px;padding:10px 12px;resize:none}
 .gform input:focus,.gform textarea:focus{outline:none;border-color:var(--clay-d)}
 .card .msg{font-size:13px;line-height:1.4;color:var(--cocoa);margin-top:10px;min-height:1em}
 .giftvis{position:relative;max-width:440px;margin:0 auto;width:100%}
@@ -300,7 +301,7 @@ p{text-wrap:pretty}
 .final .info{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:36px;font-size:14px;color:var(--cocoa)}
 .final .info a{direction:ltr;display:inline-block}
 
-footer{background:var(--deep);color:rgba(251,248,243,.55);font-size:13px}
+footer{background:linear-gradient(180deg,#F1E6D8,#E8D8C4);color:var(--soft);font-size:13px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:24px;padding-bottom:24px;gap:16px;flex-wrap:wrap}
 footer img{height:26px;width:auto}
 
@@ -372,7 +373,6 @@ footer img{height:26px;width:auto}
 <section class="hero" id="hero">
   <div class="stage">
     <div class="intro" id="intro">
-      <span class="label">Chinese medicine &amp; touch therapy · Migdal HaEmek</span>
       <img class="logo" src="img/logo-brown.png" alt="gaya">
       <h1>קליניקה לרפואה סינית וטיפולי מגע לנשים</h1>
     </div>
@@ -381,7 +381,7 @@ footer img{height:26px;width:auto}
     <div class="frame-line" id="fline"></div>
     <div class="frame" id="frame"><img src="img/hero-m.jpg" alt="גאיה מטפלת במטופלת על מיטת הטיפולים" fetchpriority="high"></div>
     <div class="over" id="over">
-      <h2>רגע של שקט,<br>בידיים שמקשיבות.</h2>
+      <h2>רפואה סינית וטיפולי מגע,<br>בהתאמה אישית.</h2>
       <div class="ctas">
         <a class="btn btn-cream" data-wa="היי גאיה, אשמח לקבוע טיפול" href="https://wa.me/972542254120" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>
@@ -396,7 +396,7 @@ footer img{height:26px;width:auto}
 <section class="manifesto">
   <div class="wrap">
     <span class="label center rv">The studio</span>
-    <p id="mani">מקום שקט לנשים בלבד, שבו מגע מקשיב, והגוף נזכר איך לנשום.</p>
+    <p id="mani">קליניקה שקטה לנשים בלבד, שבה כל טיפול נבנה מתוך שיחה ואבחון.</p>
     <div class="sig rv d2">דיקור סיני, שיאצו, עיסוי, כוסות רוח ומוקסה · מגדל העמק</div>
   </div>
 </section>
@@ -413,11 +413,11 @@ footer img{height:26px;width:auto}
       <span class="label rv">Meet gaya</span>
       <h2 class="rv d1">גאיה ברנדין</h2>
       <p class="rv d1">בוגרת מסלול ארבע שנתי ברפואה סינית בהתמחות שיאצו במכללת רידמן, ובוגרת מסלול עיסוי מקצועי.</p>
-      <p class="rv d2">את הלימודים השלמתי בהתמחות קלינית בסין, בבית החולים של Zhejiang Chinese Medical University בהאנגג'ואו, מהמוסדות המובילים בסין לרפואה סינית מסורתית. שם ראיתי מקרוב איך הרפואה הסינית עובדת ביום יום של בית חולים, וזה הבסיס לכל טיפול בקליניקה.</p>
+      <p class="rv d2">את הלימודים השלמתי בהתמחות קלינית בסין, ב־Zhejiang Provincial Hospital of Chinese Medicine בהאנגג׳ואו, בית החולים האוניברסיטאי של Zhejiang Chinese Medical University ומהמוסדות המובילים בסין לרפואה סינית. הניסיון הקליני מבית החולים הוא הבסיס המקצועי לכל טיפול בקליניקה.</p>
       <ul class="creds rv d2">
         <li><b>רפואה סינית, התמחות שיאצו</b><span>ארבע שנים, מכללת רידמן</span></li>
         <li><b>מסלול עיסוי</b><span>הכשרה מקצועית</span></li>
-        <li><b>התמחות קלינית בסין</b><span>Zhejiang, האנגג'ואו</span></li>
+        <li><b>התמחות קלינית בסין</b><span>בית החולים לרפואה סינית, האנגג׳ואו</span></li>
       </ul>
     </div>
   </div>
@@ -427,8 +427,8 @@ footer img{height:26px;width:auto}
   <div class="wrap">
     <div class="head">
       <span class="label rv">The treatments</span>
-      <h2 class="rv d1">מה הגוף שלך צריך?</h2>
-      <p class="lead rv d2">אפשר לשלב טכניקות לפי מה שמרגיש לך נכון באותו יום.</p>
+      <h2 class="rv d1">הטיפולים</h2>
+      <p class="lead rv d2">כל טיפול מותאם אישית, ובמידת הצורך משלב כמה שיטות באותו מפגש.</p>
     </div>
     <div class="arches" id="arches"></div>
   </div>
@@ -443,8 +443,8 @@ footer img{height:26px;width:auto}
       <p class="rv d1">אחת השיטות הוותיקות ברפואה הסינית. כוסות זכוכית יוצרות ואקום שמרים את העור והרקמה שמתחתיו, מגביר את זרימת הדם לאזור ומשחרר שרירים ורקמות תפוסות.</p>
       <blockquote class="rv d2">ברפואה הסינית הכוסות מניעות צ'י ודם במקומות שבהם הזרימה נתקעה. אפשר להשאיר אותן במקום, או להחליק אותן על שמן לאורך הגב.</blockquote>
       <div class="facts rv d3">
-        <div><b>מותאם בדיוק אלייך</b>המיקום, העוצמה והזמן נקבעים לפי הגוף שלך ולמה שהוא צריך באותו רגע.</div>
-        <div><b>ומה עם העיגולים?</b>הסימנים נוצרים מהוואקום וחולפים בדרך כלל תוך כמה ימים. ברפואה הסינית הצבע שלהם נותן מידע על מצב הגוף.</div>
+        <div><b>התאמה אישית</b>המיקום, העוצמה והזמן נקבעים לפי הגוף שלך ולמה שהוא צריך באותו רגע.</div>
+        <div><b>הסימנים על העור</b>הסימנים נוצרים מהוואקום וחולפים בדרך כלל תוך כמה ימים. ברפואה הסינית הצבע שלהם נותן מידע על מצב הגוף.</div>
       </div>
     </div>
   </div>
@@ -453,14 +453,14 @@ footer img{height:26px;width:auto}
 <section class="ritual">
   <div class="wrap">
     <div class="head">
-      <span class="label rv">The ritual</span>
-      <h2 class="rv d1">ארבעה צעדים קטנים אל השקט</h2>
+      <span class="label rv">How it works</span>
+      <h2 class="rv d1">איך זה עובד</h2>
     </div>
     <div class="steps" data-reveal>
-      <div class="step rv"><div class="n">01</div><h3>שולחת הודעה</h3><p>כותבת לי בוואטסאפ מה מרגיש לך עמוס, ונמצא יחד זמן שנוח לך.</p></div>
-      <div class="step rv d1"><div class="n">02</div><h3>מגיעה ונושמת</h3><p>חדר חמים, אור רך ושקט. מכאן הקצב כבר אחר.</p></div>
-      <div class="step rv d2"><div class="n">03</div><h3>משחררת</h3><p>מגע ונשימה, בעוצמה שמתאימה לך.</p></div>
-      <div class="step rv d3"><div class="n">04</div><h3>חוזרת לעצמך</h3><p>יוצאת קלה יותר, עם גוף שזוכר איך להירגע.</p></div>
+      <div class="step rv"><div class="n">01</div><h3>יצירת קשר</h3><p>הודעה בוואטסאפ או שיחה קצרה, ותיאום מועד שנוח לך.</p></div>
+      <div class="step rv d1"><div class="n">02</div><h3>תשאול ואבחון</h3><p>לפני הטיפול נדבר על מה שמעסיק אותך ועל מצב הגוף.</p></div>
+      <div class="step rv d2"><div class="n">03</div><h3>הטיפול</h3><p>טיפול מותאם אישית, בקצב ובעוצמה שמתאימים לך.</p></div>
+      <div class="step rv d3"><div class="n">04</div><h3>המשך</h3><p>המלצות להמשך, ובמידת הצורך סדרת טיפולים.</p></div>
     </div>
   </div>
 </section>
@@ -495,7 +495,7 @@ footer img{height:26px;width:auto}
   <div class="wrap">
     <div class="head">
       <span class="label rv">Inside the studio</span>
-      <h2 class="rv d1">זמן שבו אף אחד<br>לא צריך ממך כלום</h2>
+      <h2 class="rv d1">הקליניקה</h2>
     </div>
     <div class="masonry">
       <figure class="rv"><img src="img/g-131.jpg" alt="עיסוי גב" loading="lazy"></figure>
@@ -510,21 +510,22 @@ footer img{height:26px;width:auto}
   <div class="wrap grid">
     <div>
       <span class="label rv">Gift card</span>
-      <h2 class="rv d1">יש מישהי שמגיע לה<br>רגע כזה?</h2>
-      <p class="lead rv d2">כתבי למי השובר ומה תרצי לאחל לה. השובר נוצר כתמונה ונשלח אליי בוואטסאפ.</p>
+      <h2 class="rv d1">שובר מתנה</h2>
+      <p class="lead rv d2">שובר לטיפול בקליניקה, עם ברכה אישית. ממלאים את הפרטים ושולחים לי בוואטסאפ, ולאחר אישור התשלום השובר נשלח כתמונה, מוכן להעברה.</p>
       <form class="gform rv d2" id="gform" onsubmit="return false">
         <label><span>עבור</span><input id="gTo" maxlength="24" placeholder="שם המקבלת" autocomplete="off"></label>
         <label><span>מאת</span><input id="gFrom" maxlength="24" placeholder="השם שלך" autocomplete="off"></label>
+        <label class="full"><span>סוג השובר</span><select id="gType"><option value="טיפול יחיד · 200 ₪">טיפול יחיד · 200 ₪</option><option value="כרטיסיית 3 טיפולים · 540 ₪">כרטיסיית 3 טיפולים · 540 ₪</option><option value="כרטיסיית 5 טיפולים · 875 ₪">כרטיסיית 5 טיפולים · 875 ₪</option></select></label>
         <label class="full"><span>ברכה</span><textarea id="gMsg" maxlength="120" rows="2" placeholder="כמה מילים ממך"></textarea></label>
       </form>
-      <button class="btn btn-main rv d3" id="giftBtn" type="button">שליחת השובר בוואטסאפ</button>
+      <button class="btn btn-main rv d3" id="giftBtn" type="button">להזמנת השובר בוואטסאפ</button>
     </div>
     <div class="giftvis rv d2" aria-hidden="true">
       <div class="bgp"><img src="img/g-150.jpg" alt="" loading="lazy"></div>
       <div class="card">
         <div class="top"><img src="img/logo-brown.png" alt=""><span>GIFT CARD</span></div>
         <h4>שובר מתנה</h4>
-        <div class="sub">רוגע ופינוק</div>
+        <div class="sub" id="cType">טיפול יחיד</div>
         <p class="msg" id="cMsg"></p>
         <div class="lines"><div>עבור <b id="cTo"></b></div><div>מאת <b id="cFrom"></b></div></div>
       </div>
@@ -536,24 +537,24 @@ footer img{height:26px;width:auto}
   <div class="wrap grid">
     <div>
       <span class="label rv">Before your first visit</span>
-      <h2 class="rv d1">מה שנשים שואלות אותי לפני הטיפול הראשון</h2>
+      <h2 class="rv d1">שאלות נפוצות</h2>
     </div>
     <div class="rv d1">
       <details open>
         <summary>איזה טיפול מתאים לי?</summary>
-        <p>זה משתנה מאוד ממצב למצב. הכי נכון לדבר איתי קודם ולהתייעץ, ואז אני מתאימה את הטיפול אישית אלייך.</p>
+        <p>ההתאמה תלויה במצב ובצרכים שלך. לכן לפני הטיפול הראשון נקיים שיחת התייעצות, ועל בסיסה אתאים את הטיפול באופן אישי.</p>
       </details>
       <details>
         <summary>אני בהריון. אפשר?</summary>
-        <p>בדרך כלל כן, משבוע 14 ובתנאי שההריון תקין. הטיפול משלב מגע עדין ועוטף בתנוחה נוחה ובטוחה. לפני שקובעות, כדאי להתקשר אליי ולהתייעץ.</p>
+        <p>בדרך כלל כן, החל משבוע 14 ובתנאי שההריון תקין. הטיפול כולל מגע עדין ועוטף בתנוחה נוחה ובטוחה. לפני קביעת התור מומלץ ליצור איתי קשר להתייעצות.</p>
       </details>
       <details>
         <summary>מה ללבוש ומה להביא?</summary>
-        <p>שום דבר מיוחד. לשיאצו כדאי להגיע בבגדים נוחים ורכים, ולשאר הטיפולים כל מה שצריך כבר מחכה לך בקליניקה.</p>
+        <p>אין צורך בהכנה מיוחדת. לשיאצו מומלץ להגיע בבגדים נוחים, ולשאר הטיפולים כל מה שצריך נמצא בקליניקה.</p>
       </details>
       <details>
         <summary>איך מזמינים שובר מתנה?</summary>
-        <p>ממלאות כאן באתר את השם והברכה ושולחות לי את השובר בוואטסאפ. משם נתאם יחד את הטיפול והתשלום.</p>
+        <p>ממלאים באתר את סוג השובר, השם והברכה ושולחים לי בוואטסאפ. אחזור אלייך עם פרטי התשלום, ולאחר אישורו אשלח את השובר כתמונה.</p>
       </details>
     </div>
   </div>
@@ -562,11 +563,11 @@ footer img{height:26px;width:auto}
 <section class="final" id="contact">
   <div class="wrap">
     <div class="arch rv"><img src="img/g-131.jpg" alt="" loading="lazy"></div>
-    <span class="label center rv">You deserve this</span>
-    <h2 class="rv d1">רגע כזה מגיע לך.<br>גם השבוע.</h2>
-    <p class="lead rv d2">שלחי הודעה, ונמצא יחד זמן שקט רק בשבילך.</p>
+    <span class="label center rv">Book a treatment</span>
+    <h2 class="rv d1">אשמח לראות אותך<br>בקליניקה</h2>
+    <p class="lead rv d2">לתיאום טיפול או להתייעצות, כתבי לי בוואטסאפ או התקשרי.</p>
     <div class="ctas rv d3">
-      <a class="btn btn-main" data-wa="היי גאיה, אשמח לקבוע טיפול השבוע" href="https://wa.me/972542254120" target="_blank" rel="noopener">לקביעת טיפול בוואטסאפ</a>
+      <a class="btn btn-main" data-wa="היי גאיה, אשמח לתאם טיפול" href="https://wa.me/972542254120" target="_blank" rel="noopener">לקביעת טיפול בוואטסאפ</a>
       <a class="btn btn-line" href="tel:+972542254120">להתקשר</a>
     </div>
     <div class="info rv"><a href="tel:+972542254120">054-2254120</a><span>מגדל העמק</span><span>לנשים בלבד</span></div>
@@ -577,7 +578,7 @@ footer img{height:26px;width:auto}
 
 <footer>
   <div class="wrap">
-    <img src="img/logo-cream.png" alt="gaya">
+    <img src="img/logo-brown.png" alt="gaya">
     <span>רפואה סינית וטיפולי מגע לנשים · מגדל העמק</span>
     <span>© 2026 גאיה ברנדין</span>
   </div>
@@ -595,7 +596,7 @@ const T={
   acu:{n:'דיקור סיני',img:'g-107',f:'איזון לפי הרפואה הסינית',d:'מחטים דקיקות בנקודות מדויקות לאורך המרידיאנים, לפי אבחון אישי. משמש לאיזון הגוף ולהקלה על כאב, מתח ועייפות.'},
   shiatsu:{n:'שיאצו',img:'hero-m',f:'לחיצות עמוקות לאורך המרידיאנים',d:'טיפול מגע שנשען על עקרונות הרפואה הסינית. לחיצות עמוקות ומדויקות לאורך המרידיאנים משחררות עומסים ומחזירות את הגוף לאיזון.'},
   swedish:{n:'עיסוי שוודי',img:'t-swedish',f:'כשבא לך פשוט לשחרר',d:'תנועות רכות ועמוקות לשחרור השרירים, הפחתת מתחים ותחושת קלילות.'},
-  preg:{n:'טיפול בהריון',img:'g-150',f:'מגע עדין ועוטף',d:'טיפול רך בתנוחה נוחה ובטוחה, מותאם לשלב שבו את נמצאת. מתאים בדרך כלל משבוע 14, כשההריון תקין, ותמיד אחרי שיחה קצרה איתי.'},
+  preg:{n:'טיפול בהריון',img:'g-150',f:'מגע עדין ועוטף',d:'מגע עדין ועוטף בתנוחה נוחה ובטוחה, מותאם לשלב ההריון. מתאים בדרך כלל החל משבוע 14 בהריון תקין, לאחר שיחת התייעצות.'},
   cupping:{n:'כוסות רוח',img:'t-cupping',f:'תנועה לדם ולצ\'י',d:'כוסות זכוכית יוצרות ואקום שמרים את העור והרקמה שמתחתיו, מגביר את זרימת הדם לאזור ומשחרר רקמות תפוסות.'},
   moxa:{n:'מוקסה',img:'g-037',f:'חום בנקודות הדיקור',d:'חימום נקודות דיקור בעזרת לענה מיובשת. שיטה מהרפואה הסינית שמשתלבת לרוב עם דיקור ומביאה לגוף חום ותנועה.'}
 };
@@ -626,33 +627,14 @@ pick(3);
 const gTo=document.getElementById('gTo'),gFrom=document.getElementById('gFrom'),gMsg=document.getElementById('gMsg'),giftBtn=document.getElementById('giftBtn');
 const syncCard=()=>{document.getElementById('cTo').textContent=gTo.value;document.getElementById('cFrom').textContent=gFrom.value;document.getElementById('cMsg').textContent=gMsg.value};
 [gTo,gFrom,gMsg].forEach(el=>el.addEventListener('input',syncCard));
-const logoImg=new Image();logoImg.src='img/logo-brown.png';
-function wrapLines(ctx,text,max){const out=[];let line='';text.split(/\s+/).forEach(w=>{if(!w)return;const t=line?line+' '+w:w;if(ctx.measureText(t).width>max&&line){out.push(line);line=w}else line=t});if(line)out.push(line);return out}
-async function drawVoucher(){
-  await document.fonts.load('40px "TelAviv Modernist"');
-  const W=1600,H=1000,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  x.fillStyle='#FBF8F3';x.fillRect(0,0,W,H);
-  x.strokeStyle='rgba(59,42,28,.22)';x.lineWidth=3;x.strokeRect(40,40,W-80,H-80);
-  if(logoImg.complete&&logoImg.naturalWidth){const h=90,w=logoImg.naturalWidth*h/logoImg.naturalHeight;x.drawImage(logoImg,W-120-w,110,w,h)}
-  x.direction='ltr';x.textAlign='left';x.fillStyle='#9C7049';x.font='26px "TelAviv Modernist"';x.fillText('G I F T   C A R D',120,160);
-  x.direction='rtl';x.textAlign='right';const R=W-120;
-  x.fillStyle='#3B2A1C';x.font='130px "TelAviv Modernist"';x.fillText('שובר מתנה',R,400);
-  x.fillStyle='#8E7C6B';x.font='38px "TelAviv Modernist"';x.fillText('רפואה סינית וטיפולי מגע',R,465);
-  let y=575;x.fillStyle='#3B2A1C';x.font='44px "TelAviv Modernist"';
-  wrapLines(x,gMsg.value.trim(),W-240).slice(0,3).forEach(l=>{x.fillText(l,R,y);y+=60});
-  const line=(label,val,yy)=>{x.fillStyle='#8E7C6B';x.font='34px "TelAviv Modernist"';x.fillText(label,R,yy);const lw=x.measureText(label).width;x.fillStyle='#3B2A1C';x.font='46px "TelAviv Modernist"';x.fillText(val,R-lw-24,yy);x.strokeStyle='rgba(59,42,28,.25)';x.lineWidth=2;x.beginPath();x.moveTo(120,yy+18);x.lineTo(R,yy+18);x.stroke()};
-  line('עבור',gTo.value.trim(),760);line('מאת',gFrom.value.trim(),845);
-  x.direction='ltr';x.textAlign='left';x.fillStyle='#8E7C6B';x.font='26px "TelAviv Modernist"';x.fillText('054-2254120  ·  Migdal HaEmek',120,925);
-  return new Promise(r=>c.toBlob(r,'image/jpeg',.92));
-}
-window.drawVoucher=drawVoucher;
-giftBtn.onclick=async()=>{
+const gType=document.getElementById('gType');
+gType.addEventListener('change',()=>{document.getElementById('cType').textContent=gType.value.split(' · ')[0]});
+giftBtn.onclick=()=>{
   if(!gTo.value.trim()){gTo.focus();return}
-  const blob=await drawVoucher(),name='gaya-gift-card.jpg',file=new File([blob],name,{type:'image/jpeg'});
-  const text='היי גאיה, הכנתי שובר מתנה עבור '+gTo.value.trim()+(gFrom.value.trim()?' מאת '+gFrom.value.trim():'');
-  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text});return}catch(e){if(e.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
-  window.open(wa(text+'. מצרפת את התמונה של השובר.'),'_blank','noopener');
+  const t=['היי גאיה, אשמח להזמין שובר מתנה.','סוג: '+gType.value,'עבור: '+gTo.value.trim()];
+  if(gFrom.value.trim())t.push('מאת: '+gFrom.value.trim());
+  if(gMsg.value.trim())t.push('ברכה: '+gMsg.value.trim());
+  window.open(wa(t.join('\n')),'_blank','noopener');
 };
 
 /* hero: arch opens into full screen */

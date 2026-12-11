@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>gaya | הפקת שובר</title>
+<style>
+@font-face{font-family:"TelAviv Modernist";src:url(fonts/telaviv-modernist.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"TelAviv Modernist";src:url(fonts/telaviv-modernist-bold.woff2) format("woff2");font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"TelAviv Modernist",sans-serif;background:#F6F1EA;color:#3B2A1C;padding:32px 20px;display:grid;gap:22px;justify-items:center}
+h1{font-size:26px}
+form{display:grid;gap:12px;width:100%;max-width:520px}
+label{display:grid;gap:4px;font-size:14px;color:#8E7C6B}
+input,select,textarea{font:inherit;font-size:16px;color:#3B2A1C;background:#FBF8F3;border:1px solid rgba(59,42,28,.22);border-radius:10px;padding:10px 12px}
+button{font:inherit;font-size:16px;background:#3B2A1C;color:#FBF8F3;border:0;border-radius:999px;padding:14px 26px;cursor:pointer}
+img#out{width:100%;max-width:720px;border-radius:8px;box-shadow:0 20px 40px -24px rgba(59,42,28,.5)}
+p.hint{font-size:13px;color:#8E7C6B;max-width:520px;text-align:center}
+</style>
+</head>
+<body>
+<h1>הפקת שובר מתנה</h1>
+<p class="hint">לשימוש פנימי. מפיקים את השובר רק אחרי שהתשלום התקבל, ושולחים את התמונה ללקוחה.</p>
+<form onsubmit="return false">
+  <label>מספר שובר<input id="no"></label>
+  <label>סוג השובר<select id="type"><option>טיפול יחיד</option><option>כרטיסיית 3 טיפולים</option><option>כרטיסיית 5 טיפולים</option></select></label>
+  <label>עבור<input id="to" maxlength="24"></label>
+  <label>מאת<input id="from" maxlength="24"></label>
+  <label>ברכה<textarea id="msg" maxlength="120" rows="2"></textarea></label>
+  <button id="go" type="button">הפקת שובר כ־JPEG</button>
+</form>
+<img id="out" alt="">
+<script>
+const $=id=>document.getElementById(id);
+$('no').value='G'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.floor(100+Math.random()*900);
+const logo=new Image();logo.src='img/logo-brown.png';
+const herbs=new Image();herbs.src='img/herbs.svg';
+function wrap(x,t,max){const o=[];let l='';t.split(/\s+/).forEach(w=>{if(!w)return;const n=l?l+' '+w:w;if(x.measureText(n).width>max&&l){o.push(l);l=w}else l=n});if(l)o.push(l);return o}
+async function draw(){
+  await document.fonts.load('40px "TelAviv Modernist"');await document.fonts.load('700 40px "TelAviv Modernist"');
+  const W=1600,H=1000,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#FBF6EF');g.addColorStop(.55,'#F3E7D8');g.addColorStop(1,'#E6CFB3');x.fillStyle=g;x.fillRect(0,0,W,H);
+  if(herbs.complete){x.save();x.globalAlpha=.55;x.translate(W,0);x.scale(-1,1);x.drawImage(herbs,W-760,-30,760,570);x.restore()}
+  x.strokeStyle='rgba(59,42,28,.2)';x.lineWidth=3;x.strokeRect(40,40,W-80,H-80);
+  if(logo.complete){const h=96,w=logo.naturalWidth*h/logo.naturalHeight;x.drawImage(logo,W-120-w,110,w,h)}
+  x.direction='ltr';x.textAlign='left';x.fillStyle='#9C7049';x.font='26px "TelAviv Modernist"';x.fillText('G I F T   C A R D   ·   '+$('no').value,120,160);
+  x.direction='rtl';x.textAlign='right';const R=W-120;
+  x.fillStyle='#3B2A1C';x.font='700 120px "TelAviv Modernist"';x.fillText('שובר מתנה',R,390);
+  x.fillStyle='#9C7049';x.font='44px "TelAviv Modernist"';x.fillText($('type').value,R,460);
+  let y=565;x.fillStyle='#3B2A1C';x.font='42px "TelAviv Modernist"';
+  wrap(x,$('msg').value.trim(),W-240).slice(0,3).forEach(l=>{x.fillText(l,R,y);y+=58});
+  const line=(lab,val,yy)=>{x.fillStyle='#8E7C6B';x.font='34px "TelAviv Modernist"';x.fillText(lab,R,yy);const lw=x.measureText(lab).width;x.fillStyle='#3B2A1C';x.font='700 46px "TelAviv Modernist"';x.fillText(val,R-lw-24,yy);x.strokeStyle='rgba(59,42,28,.22)';x.lineWidth=2;x.beginPath();x.moveTo(120,yy+18);x.lineTo(R,yy+18);x.stroke()};
+  line('עבור',$('to').value.trim(),760);line('מאת',$('from').value.trim(),845);
+  x.direction='ltr';x.textAlign='left';x.fillStyle='#8E7C6B';x.font='26px "TelAviv Modernist"';x.fillText('054-2254120  ·  Migdal HaEmek',120,925);
+  return c;
+}
+$('go').onclick=async()=>{
+  const c=await draw();$('out').src=c.toDataURL('image/jpeg',.92);
+  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gaya-gift-'+$('no').value+'.jpg';a.click()},'image/jpeg',.92);
+};
+</script>
+</body>
+</html>
