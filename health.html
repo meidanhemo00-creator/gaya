@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>הצהרת בריאות | gaya</title>
+<link rel="icon" href="img/logo-brown.png">
+<style>
+@font-face{font-family:"TelAviv Modernist";src:url(fonts/telaviv-modernist.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"TelAviv Modernist";src:url(fonts/telaviv-modernist-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--paper:#F6F1EA;--cream:#FBF8F3;--latte:#EDE3D6;--sand:#E2D3C1;--clay:#B98A61;--clay-d:#9C7049;--cocoa:#3B2A1C;--text:#5E4D3E;--soft:#8E7C6B;--line:rgba(59,42,28,.14);--font:"TelAviv Modernist",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:40px 22px 80px}
+.top{text-align:center}
+.top img{height:54px}
+h1{font-size:clamp(34px,7vw,46px);color:var(--cocoa);font-weight:700;line-height:1.1;margin-top:26px}
+.intro{margin:12px auto 0;max-width:40ch;text-wrap:balance}
+form{margin-top:34px;background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:30px 26px}
+fieldset{border:0;padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+fieldset:last-of-type{border-bottom:0;margin-bottom:0;padding-bottom:0}
+legend,.q{display:block;font-weight:700;color:var(--cocoa);font-size:18px;margin-bottom:10px}
+.q small{font-weight:400;color:var(--soft);font-size:14px;margin-right:6px}
+label.f{display:block;margin-bottom:14px}
+label.f:last-child{margin-bottom:0}
+label.f span{display:block;font-size:15px;color:var(--text);margin-bottom:6px}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;font:inherit;font-size:16px;color:var(--cocoa);background:#fff;border:1px solid rgba(59,42,28,.2);border-radius:12px;padding:12px 14px;outline:none;transition:border-color .2s}
+input:focus,textarea:focus{border-color:var(--clay)}
+textarea{min-height:84px;resize:vertical}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative}
+.pills input{position:absolute;opacity:0;pointer-events:none}
+.pills span{display:inline-block;padding:10px 18px;border-radius:999px;border:1px solid rgba(59,42,28,.2);background:#fff;color:var(--cocoa);font-size:15px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.pills input:checked+span{background:var(--cocoa);color:var(--cream);border-color:var(--cocoa)}
+.pills input:focus-visible+span{outline:2px solid var(--clay);outline-offset:2px}
+.more{display:none;margin-top:12px}
+.more.on{display:block}
+.decl{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--cocoa);cursor:pointer}
+.decl input{width:20px;height:20px;margin-top:3px;accent-color:var(--cocoa);flex:none}
+.btn{display:block;width:100%;margin-top:26px;padding:16px 30px;border:0;border-radius:999px;background:var(--cocoa);color:var(--cream);font:inherit;font-size:17px;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:default}
+.err{color:#9B3B2A;font-size:15px;margin-top:12px;text-align:center;min-height:1.4em}
+.priv{text-align:center;font-size:14px;color:var(--soft);margin-top:18px}
+.done{display:none;text-align:center;background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:48px 26px;margin-top:34px}
+.done h2{font-size:30px;color:var(--cocoa);margin-bottom:8px}
+.sent form{display:none}.sent .done{display:block}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="top">
+    <img src="img/logo-brown.png" alt="gaya">
+    <h1>הצהרת בריאות</h1>
+    <p class="intro">לפני הטיפול הראשון, אשמח שתמלאי את הפרטים כדי שאוכל להתאים את הטיפול בדיוק עבורך.</p>
+  </div>
+
+  <form id="hf" novalidate>
+    <fieldset>
+      <legend>פרטים אישיים</legend>
+      <label class="f"><span>שם מלא</span><input type="text" name="name" autocomplete="name" required></label>
+      <label class="f"><span>טלפון</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" required></label>
+      <label class="f"><span>תאריך לידה</span><input type="date" name="dob" required></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>לאיזה טיפול את מגיעה?</legend>
+      <div class="pills">
+        <label><input type="radio" name="treat" value="דיקור סיני" required><span>דיקור סיני</span></label>
+        <label><input type="radio" name="treat" value="שיאצו"><span>שיאצו</span></label>
+        <label><input type="radio" name="treat" value="עיסוי שוודי"><span>עיסוי שוודי</span></label>
+        <label><input type="radio" name="treat" value="עיסוי רפואי משולב"><span>עיסוי רפואי משולב</span></label>
+        <label><input type="radio" name="treat" value="טיפול בהריון"><span>טיפול בהריון</span></label>
+        <label><input type="radio" name="treat" value="כוסות רוח"><span>כוסות רוח</span></label>
+        <label><input type="radio" name="treat" value="עוד לא בטוחה"><span>עוד לא בטוחה</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>האם את בהריון?</legend>
+      <div class="pills">
+        <label><input type="radio" name="preg" value="לא" required><span>לא</span></label>
+        <label><input type="radio" name="preg" value="כן"><span>כן</span></label>
+      </div>
+      <label class="f more" id="pregMore"><span>באיזה שבוע?</span><input type="text" name="week" inputmode="numeric"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>האם את סובלת ממחלה או ממצב רפואי?</legend>
+      <div class="pills">
+        <label><input type="radio" name="cond" value="לא" required><span>לא</span></label>
+        <label><input type="radio" name="cond" value="כן"><span>כן</span></label>
+      </div>
+      <label class="f more" id="condMore"><span>אשמח לפירוט</span><textarea name="condText"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <label class="f"><span class="q">ניתוחים או פציעות בשנה האחרונה <small>אם יש</small></span><textarea name="surg"></textarea></label>
+      <label class="f"><span class="q">תרופות קבועות <small>אם יש</small></span><input type="text" name="meds"></label>
+      <label class="f"><span class="q">אלרגיות <small>כולל לאגוזים או לקרמים</small></span><textarea name="allergy"></textarea></label>
+      <label class="f"><span class="q">משהו נוסף שחשוב שאדע</span><textarea name="other"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <label class="decl"><input type="checkbox" name="decl" required><span>אני מצהירה שהפרטים נכונים ומלאים, ושאעדכן את גאיה על כל שינוי במצבי הבריאותי. ידוע לי שהטיפול אינו מחליף טיפול רפואי.</span></label>
+      <label class="f" style="margin-top:18px"><span class="q">חתימה: שם מלא</span><input type="text" name="sign" required></label>
+    </fieldset>
+
+    <button class="btn" type="submit" id="send">שליחה</button>
+    <div class="err" id="err" role="alert"></div>
+    <p class="priv">המידע נשמר אצל גאיה בלבד ומשמש להתאמת הטיפול.</p>
+  </form>
+
+  <div class="done" role="status">
+    <h2>תודה, קיבלתי</h2>
+    <p>מחכה לפגוש אותך בקליניקה.<br>גאיה</p>
+  </div>
+</div>
+<script>
+const ACTION='https://docs.google.com/forms/d/e/1FAIpQLSfMfLHjI0D3SOzUWykr0e_CtiCQ03DUx8K2uUlVBCYAHnBGPQ/formResponse';
+const E={name:364518144,phone:1712961260,dob:1502461602,treat:1281753307,preg:369317173,week:1642520511,cond:42381564,condText:1285735705,surg:450222221,meds:1094295113,allergy:1548977966,other:1820577153,decl:385164283,sign:182611273};
+const f=document.getElementById('hf'),err=document.getElementById('err'),btn=document.getElementById('send');
+const toggle=(n,id)=>f.querySelectorAll(`[name=${n}]`).forEach(r=>r.addEventListener('change',()=>document.getElementById(id).classList.toggle('on',f[n].value==='כן')));
+toggle('preg','pregMore');toggle('cond','condMore');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();err.textContent='';
+  const v=n=>(f[n].value||'').trim();
+  const miss=[['name','שם מלא'],['phone','טלפון'],['dob','תאריך לידה'],['treat','סוג הטיפול'],['preg','שאלת ההריון'],['cond','שאלת המצב הרפואי'],['sign','חתימה']].filter(([n])=>!v(n)).map(([,l])=>l);
+  if(miss.length){err.textContent='חסר: '+miss.join(', ');return}
+  if(!f.decl.checked){err.textContent='יש לאשר את ההצהרה';return}
+  const p=new URLSearchParams();
+  for(const k of ['name','phone','treat','preg','week','cond','condText','surg','meds','allergy','other','sign'])p.append('entry.'+E[k],v(k));
+  const [y,m,d]=v('dob').split('-');p.append(`entry.${E.dob}_year`,y);p.append(`entry.${E.dob}_month`,+m);p.append(`entry.${E.dob}_day`,+d);
+  p.append('entry.'+E.decl,'אני מצהירה שהפרטים נכונים ומלאים, ושאעדכן את גאיה על כל שינוי במצבי הבריאותי. ידוע לי שהטיפול אינו מחליף טיפול רפואי.');
+  btn.disabled=true;btn.textContent='שולחת...';
+  try{await fetch(ACTION,{method:'POST',mode:'no-cors',body:p});document.getElementById('wrap').classList.add('sent');scrollTo(0,0)}
+  catch(_){err.textContent='משהו השתבש בשליחה. אפשר לנסות שוב או לכתוב לגאיה בוואטסאפ: 054-2254120';btn.disabled=false;btn.textContent='שליחה'}
+});
+</script>
+</body>
+</html>
