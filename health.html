@@ -11,15 +11,17 @@
 @font-face{font-family:"TelAviv Modernist";src:url(fonts/telaviv-modernist-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--paper:#F6F1EA;--cream:#FBF8F3;--latte:#EDE3D6;--sand:#E2D3C1;--clay:#B98A61;--clay-d:#9C7049;--cocoa:#3B2A1C;--text:#5E4D3E;--soft:#8E7C6B;--line:rgba(59,42,28,.14);--font:"TelAviv Modernist",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--cocoa);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(120% 70% at 100% 0%,#FBF3E8 0%,rgba(251,243,232,0) 60%),linear-gradient(165deg,#FBF6EF 0%,#F3E7D8 55%,#E9D7C0 100%) fixed;position:relative;color:var(--text);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
 .wrap{max-width:640px;margin:0 auto;padding:40px 22px 80px}
 .top{text-align:center}
 .top img{height:54px}
-.top h1{color:var(--cream)}
-.top .intro{color:rgba(251,248,243,.78)}
+body::before,body::after{content:"";position:fixed;width:440px;height:320px;background:url(img/herbs.svg) center/contain no-repeat;opacity:.55;pointer-events:none;z-index:0}
+body::before{top:-30px;left:-90px;transform:rotate(-8deg)}
+body::after{bottom:-40px;right:-110px;transform:scaleX(-1) rotate(10deg)}
+.wrap{position:relative;z-index:1}
 h1{font-size:clamp(34px,7vw,46px);color:var(--cocoa);font-weight:700;line-height:1.1;margin-top:26px}
 .intro{margin:12px auto 0;max-width:40ch;text-wrap:balance}
-form{margin-top:34px;background:var(--cream);border-radius:22px;padding:30px 26px}
+form{margin-top:34px;background:rgba(251,248,243,.92);border:1px solid rgba(59,42,28,.1);border-radius:22px;padding:30px 26px;box-shadow:0 40px 70px -45px rgba(120,80,45,.35)}
 fieldset{border:0;padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
 fieldset:last-of-type{border-bottom:0;margin-bottom:0;padding-bottom:0}
 legend,.q{display:block;text-wrap:balance;font-weight:700;color:var(--clay-d);font-size:18px;margin-bottom:10px}
@@ -43,9 +45,9 @@ label.f.more.on{display:block}
 .btn{display:block;width:100%;margin-top:26px;padding:16px 30px;border:0;border-radius:999px;background:var(--cocoa);color:var(--cream);font:inherit;font-size:17px;cursor:pointer}
 .btn[disabled]{opacity:.6;cursor:default}
 .err{color:#9B3B2A;font-size:15px;margin-top:12px;text-align:center;min-height:1.4em}
-.priv{text-align:center;font-size:14px;color:var(--soft);margin-top:18px}
-.foot{text-align:center;color:rgba(251,248,243,.6);font-size:14px;margin-top:26px}
-.done{display:none;text-align:center;background:var(--cream);border-radius:22px;padding:48px 26px;margin-top:34px}
+.priv{text-wrap:balance;text-align:center;font-size:14px;color:var(--soft);margin-top:18px}
+.foot{text-align:center;color:var(--soft);font-size:14px;margin-top:26px}
+.done{display:none;text-align:center;background:rgba(251,248,243,.92);border:1px solid rgba(59,42,28,.1);border-radius:22px;padding:48px 26px;margin-top:34px}
 .done h2{font-size:30px;color:var(--cocoa);margin-bottom:8px}
 .sent form{display:none}.sent .done{display:block}
 </style>
@@ -53,7 +55,7 @@ label.f.more.on{display:block}
 <body>
 <div class="wrap" id="wrap">
   <div class="top">
-    <img src="img/logo-cream.png" alt="gaya">
+    <img src="img/logo-brown.png" alt="gaya">
     <h1>הצהרת בריאות</h1>
     <p class="intro">לפני הטיפול הראשון, אשמח שתמלאי את הפרטים כדי שאוכל להתאים את הטיפול בדיוק עבורך.</p>
   </div>
@@ -118,7 +120,7 @@ label.f.more.on{display:block}
     <h2>תודה, קיבלתי</h2>
     <p>מחכה לפגוש אותך בקליניקה.<br>גאיה</p>
   </div>
-  <p class="foot">גאיה ברנדין · רפואה סינית וטיפולי מגע לנשים · 054-2254120</p>
+  <p class="foot">גאיה ברנדין · רפואה סינית וטיפולי מגע לנשים<br><span dir="ltr" style="white-space:nowrap">054-2254120</span></p>
 </div>
 <script>
 const ACTION='https://docs.google.com/forms/d/e/1FAIpQLSfMfLHjI0D3SOzUWykr0e_CtiCQ03DUx8K2uUlVBCYAHnBGPQ/formResponse';
