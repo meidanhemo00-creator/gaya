@@ -264,6 +264,8 @@ p{text-wrap:pretty}
 .gform .full{grid-column:1/-1}
 .gform input,.gform textarea,.gform select{font:inherit;font-size:16px;color:var(--cocoa);background:var(--cream);border:1px solid rgba(59,42,28,.22);border-radius:10px;padding:10px 12px;resize:none}
 .gform input:focus,.gform textarea:focus{outline:none;border-color:var(--clay-d)}
+.gstatus{margin-top:14px;font-size:15px;color:var(--cocoa);max-width:460px;min-height:1em}
+.gstatus.err{color:#9b3b2a}
 .card .msg{font-size:13px;line-height:1.4;color:var(--cocoa);margin-top:10px;min-height:1em}
 .giftvis{position:relative;max-width:440px;margin:0 auto;width:100%}
 .giftvis .bgp{aspect-ratio:4/5;border-radius:999px 999px 20px 20px;overflow:hidden;width:78%;margin-right:auto}
@@ -498,10 +500,10 @@ footer img{height:26px;width:auto}
       <h2 class="rv d1">הקליניקה</h2>
     </div>
     <div class="masonry">
-      <figure class="rv"><img src="img/g-131.jpg" alt="עיסוי גב" loading="lazy"></figure>
-      <figure class="rv d1"><img src="img/g-064.jpg" alt="כוסות רוח בחדר הטיפולים" loading="lazy"></figure>
-      <figure class="rv d2"><img src="img/hands-wide.jpg" alt="עיסוי רגליים" loading="lazy"></figure>
-      <figure class="rv d3"><img src="img/certs.jpg" alt="התעודות של גאיה" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p-5668.jpg" alt="חדר הטיפולים" loading="lazy"></figure>
+      <figure class="rv d1"><img src="img/p-5412.jpg" alt="עיסוי גב" loading="lazy"></figure>
+      <figure class="rv d2"><img src="img/p-5652.jpg" alt="מגע עדין" loading="lazy"></figure>
+      <figure class="rv d3"><img src="img/p-5232.jpg" alt="טיפול בגב" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -511,17 +513,20 @@ footer img{height:26px;width:auto}
     <div>
       <span class="label rv">Gift card</span>
       <h2 class="rv d1">שובר מתנה</h2>
-      <p class="lead rv d2">שובר לטיפול בקליניקה, עם ברכה אישית. ממלאים את הפרטים ושולחים לי בוואטסאפ, ולאחר אישור התשלום השובר נשלח כתמונה, מוכן להעברה.</p>
+      <p class="lead rv d2">שובר לטיפול בקליניקה, עם ברכה אישית. ממלאים את הפרטים ושולחים, אחזור אלייך עם פרטי התשלום, ולאחר אישורו השובר יישלח למייל שלך כתמונה, מוכן להעברה.</p>
       <form class="gform rv d2" id="gform" onsubmit="return false">
         <label><span>עבור</span><input id="gTo" maxlength="24" placeholder="שם המקבלת" autocomplete="off"></label>
-        <label><span>מאת</span><input id="gFrom" maxlength="24" placeholder="השם שלך" autocomplete="off"></label>
+        <label><span>מאת</span><input id="gFrom" maxlength="24" placeholder="השם שלך" autocomplete="name"></label>
+        <label><span>טלפון</span><input id="gPhone" type="tel" inputmode="tel" maxlength="15" placeholder="05X-XXXXXXX" autocomplete="tel"></label>
+        <label><span>מייל לקבלת השובר</span><input id="gEmail" type="email" maxlength="60" placeholder="name@example.com" autocomplete="email" dir="ltr"></label>
         <label class="full"><span>סוג השובר</span><select id="gType"><option value="טיפול יחיד · 200 ₪">טיפול יחיד · 200 ₪</option><option value="כרטיסיית 3 טיפולים · 540 ₪">כרטיסיית 3 טיפולים · 540 ₪</option><option value="כרטיסיית 5 טיפולים · 875 ₪">כרטיסיית 5 טיפולים · 875 ₪</option></select></label>
         <label class="full"><span>ברכה</span><textarea id="gMsg" maxlength="120" rows="2" placeholder="כמה מילים ממך"></textarea></label>
       </form>
-      <button class="btn btn-main rv d3" id="giftBtn" type="button">להזמנת השובר בוואטסאפ</button>
+      <button class="btn btn-main rv d3" id="giftBtn" type="button">שליחת ההזמנה</button>
+      <p class="gstatus" id="gStatus" aria-live="polite"></p>
     </div>
     <div class="giftvis rv d2" aria-hidden="true">
-      <div class="bgp"><img src="img/g-150.jpg" alt="" loading="lazy"></div>
+      <div class="bgp"><img src="img/p-5416.jpg" alt="" loading="lazy"></div>
       <div class="card">
         <div class="top"><img src="img/logo-brown.png" alt=""><span>GIFT CARD</span></div>
         <h4>שובר מתנה</h4>
@@ -554,7 +559,7 @@ footer img{height:26px;width:auto}
       </details>
       <details>
         <summary>איך מזמינים שובר מתנה?</summary>
-        <p>ממלאים באתר את סוג השובר, השם והברכה ושולחים לי בוואטסאפ. אחזור אלייך עם פרטי התשלום, ולאחר אישורו אשלח את השובר כתמונה.</p>
+        <p>ממלאים באתר את סוג השובר, השם, הברכה ופרטי הקשר ושולחים. אחזור אלייך עם פרטי התשלום, ולאחר אישורו השובר יישלח למייל כתמונה.</p>
       </details>
     </div>
   </div>
@@ -562,7 +567,7 @@ footer img{height:26px;width:auto}
 
 <section class="final" id="contact">
   <div class="wrap">
-    <div class="arch rv"><img src="img/g-131.jpg" alt="" loading="lazy"></div>
+    <div class="arch rv"><img src="img/p-5283.jpg" alt="" loading="lazy"></div>
     <span class="label center rv">Book a treatment</span>
     <h2 class="rv d1">אשמח לראות אותך<br>בקליניקה</h2>
     <p class="lead rv d2">לתיאום טיפול או להתייעצות, כתבי לי בוואטסאפ או התקשרי.</p>
@@ -593,12 +598,12 @@ const wa=t=>'https://wa.me/972542254120?text='+encodeURIComponent(t);
 document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
 
 const T={
-  acu:{n:'דיקור סיני',img:'g-107',f:'איזון לפי הרפואה הסינית',d:'מחטים דקיקות בנקודות מדויקות לאורך המרידיאנים, לפי אבחון אישי. משמש לאיזון הגוף ולהקלה על כאב, מתח ועייפות.'},
-  shiatsu:{n:'שיאצו',img:'hero-m',f:'לחיצות עמוקות לאורך המרידיאנים',d:'טיפול מגע שנשען על עקרונות הרפואה הסינית. לחיצות עמוקות ומדויקות לאורך המרידיאנים משחררות עומסים ומחזירות את הגוף לאיזון.'},
-  swedish:{n:'עיסוי שוודי',img:'t-swedish',f:'כשבא לך פשוט לשחרר',d:'תנועות רכות ועמוקות לשחרור השרירים, הפחתת מתחים ותחושת קלילות.'},
-  preg:{n:'טיפול בהריון',img:'g-150',f:'מגע עדין ועוטף',d:'מגע עדין ועוטף בתנוחה נוחה ובטוחה, מותאם לשלב ההריון. מתאים בדרך כלל החל משבוע 14 בהריון תקין, לאחר שיחת התייעצות.'},
-  cupping:{n:'כוסות רוח',img:'t-cupping',f:'תנועה לדם ולצ\'י',d:'כוסות זכוכית יוצרות ואקום שמרים את העור והרקמה שמתחתיו, מגביר את זרימת הדם לאזור ומשחרר רקמות תפוסות.'},
-  moxa:{n:'מוקסה',img:'g-037',f:'חום בנקודות הדיקור',d:'חימום נקודות דיקור בעזרת לענה מיובשת. שיטה מהרפואה הסינית שמשתלבת לרוב עם דיקור ומביאה לגוף חום ותנועה.'}
+  acu:{n:'דיקור סיני',img:'p-5410',f:'איזון לפי הרפואה הסינית',d:'מחטים דקיקות בנקודות מדויקות לאורך המרידיאנים, לפי אבחון אישי. משמש לאיזון הגוף ולהקלה על כאב, מתח ועייפות.'},
+  shiatsu:{n:'שיאצו',img:'p-5269',f:'לחיצות עמוקות לאורך המרידיאנים',d:'טיפול מגע שנשען על עקרונות הרפואה הסינית. לחיצות עמוקות ומדויקות לאורך המרידיאנים משחררות עומסים ומחזירות את הגוף לאיזון.'},
+  swedish:{n:'עיסוי שוודי',img:'p-5290',f:'כשבא לך פשוט לשחרר',d:'תנועות רכות ועמוקות לשחרור השרירים, הפחתת מתחים ותחושת קלילות.'},
+  preg:{n:'טיפול בהריון',img:'p-5649',f:'מגע עדין ועוטף',d:'מגע עדין ועוטף בתנוחה נוחה ובטוחה, מותאם לשלב ההריון. מתאים בדרך כלל החל משבוע 14 בהריון תקין, לאחר שיחת התייעצות.'},
+  cupping:{n:'כוסות רוח',img:'p-5532',f:'תנועה לדם ולצ\'י',d:'כוסות זכוכית יוצרות ואקום שמרים את העור והרקמה שמתחתיו, מגביר את זרימת הדם לאזור ומשחרר רקמות תפוסות.'},
+  moxa:{n:'מוקסה',img:'p-5444',f:'חום בנקודות הדיקור',d:'חימום נקודות דיקור בעזרת לענה מיובשת. שיטה מהרפואה הסינית שמשתלבת לרוב עם דיקור ומביאה לגוף חום ותנועה.'}
 };
 
 /* treatment arches */
@@ -629,12 +634,27 @@ const syncCard=()=>{document.getElementById('cTo').textContent=gTo.value;documen
 [gTo,gFrom,gMsg].forEach(el=>el.addEventListener('input',syncCard));
 const gType=document.getElementById('gType');
 gType.addEventListener('change',()=>{document.getElementById('cType').textContent=gType.value.split(' · ')[0]});
-giftBtn.onclick=()=>{
+const gPhone=document.getElementById('gPhone'),gEmail=document.getElementById('gEmail'),gStatus=document.getElementById('gStatus');
+giftBtn.onclick=async()=>{
+  gStatus.className='gstatus';
   if(!gTo.value.trim()){gTo.focus();return}
-  const t=['היי גאיה, אשמח להזמין שובר מתנה.','סוג: '+gType.value,'עבור: '+gTo.value.trim()];
-  if(gFrom.value.trim())t.push('מאת: '+gFrom.value.trim());
-  if(gMsg.value.trim())t.push('ברכה: '+gMsg.value.trim());
-  window.open(wa(t.join('\n')),'_blank','noopener');
+  if(!gFrom.value.trim()){gFrom.focus();return}
+  if(!/^[0-9+\-\s]{9,15}$/.test(gPhone.value.trim())){gPhone.focus();gStatus.textContent='נא למלא מספר טלפון.';return}
+  if(!gEmail.checkValidity()||!gEmail.value.trim()){gEmail.focus();gStatus.textContent='נא למלא כתובת מייל תקינה.';return}
+  giftBtn.disabled=true;gStatus.textContent='שולחת...';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/zivgaya@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
+      _subject:'הזמנת שובר מתנה: '+gType.value,_template:'table',_captcha:'false',_replyto:gEmail.value.trim(),
+      'סוג השובר':gType.value,'עבור':gTo.value.trim(),'מאת':gFrom.value.trim(),'טלפון':gPhone.value.trim(),'מייל':gEmail.value.trim(),'ברכה':gMsg.value.trim()||'-'})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success==='false'||j.success===false)throw 0;
+    gStatus.textContent='ההזמנה התקבלה, תודה! אחזור אלייך בהקדם עם פרטי התשלום.';
+    [gTo,gFrom,gPhone,gEmail,gMsg].forEach(el=>el.value='');syncCard();
+  }catch(e){
+    gStatus.className='gstatus err';
+    gStatus.innerHTML='לא הצלחנו לשלוח כרגע. אפשר לשלוח את ההזמנה <a href="'+wa('היי גאיה, אשמח להזמין שובר מתנה: '+gType.value+' עבור '+gTo.value.trim())+'" target="_blank" rel="noopener" style="text-decoration:underline">בוואטסאפ</a>.';
+  }
+  giftBtn.disabled=false;
 };
 
 /* hero: arch opens into full screen */
