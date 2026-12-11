@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /health.html
+Disallow: /voucher.html
+
+Sitemap: https://gayaclinic.co.il/sitemap.xml
