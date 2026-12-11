@@ -7,10 +7,10 @@
 <meta name="description" content="קליניקה לרפואה סינית וטיפולי מגע לנשים בלבד במגדל העמק. דיקור סיני, שיאצו, עיסוי, כוסות רוח ומוקסה עם גאיה ברנדין.">
 <meta name="theme-color" content="#F6F1EA">
 <link rel="icon" href="img/logo-brown.png">
-<link rel="preload" href="fonts/telaviv-brutalist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/telaviv-modernist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"TelAviv Brutalist";src:url(fonts/telaviv-brutalist.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"TelAviv Brutalist";src:url(fonts/telaviv-brutalist-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"TelAviv Modernist";src:url(fonts/telaviv-modernist.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"TelAviv Modernist";src:url(fonts/telaviv-modernist-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
   --paper:#F6F1EA;
   --cream:#FBF8F3;
@@ -23,7 +23,7 @@
   --text:#5E4D3E;
   --soft:#8E7C6B;
   --line:rgba(59,42,28,.14);
-  --font:"TelAviv Brutalist", system-ui, sans-serif;
+  --font:"TelAviv Modernist", system-ui, sans-serif;
   --display:var(--font);
   --ease:cubic-bezier(.22,.61,.36,1);
   --pad:clamp(20px,5vw,72px);
@@ -234,23 +234,25 @@ p{text-wrap:pretty}
 .perks span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--cocoa);color:var(--cream);font-size:14px}
 .perks span::before{content:"";width:6px;height:6px;border-radius:50%;background:#E6C9A4}
 .pcard-wrap{position:relative;max-width:460px;width:100%;margin:0 auto}
-.pcard{position:relative;background:var(--deep);color:var(--cream);border-radius:22px;padding:30px 30px 26px;box-shadow:0 50px 80px -40px rgba(42,28,18,.7);transform:rotate(3deg);transition:transform .9s var(--ease)}
+.pcard{position:relative;background:radial-gradient(120% 90% at 100% 0%,#FBF3E8 0%,rgba(251,243,232,0) 55%),linear-gradient(150deg,#FBF6EF 0%,#F3E7D8 50%,#E6CFB3 100%);color:var(--cocoa);border-radius:22px;padding:30px 30px 26px;box-shadow:0 50px 80px -40px rgba(120,80,45,.35),inset 0 1px 0 rgba(255,255,255,.6);transform:rotate(3deg);transition:transform .9s var(--ease)}
 .pcard:hover{transform:rotate(0) translateY(-6px)}
-.pcard::before{content:"";position:absolute;inset:9px;border:1px solid rgba(251,248,243,.16);border-radius:15px;pointer-events:none}
+.pcard::after{content:"";position:absolute;inset:0;border-radius:22px;background:url(img/herbs.svg) right -10px top -6px/78% auto no-repeat,url(img/herbs.svg) left -30px bottom -40px/62% auto no-repeat;opacity:.55;pointer-events:none;transform:scaleX(-1)}
+.pcard>*{position:relative;z-index:1}
+.pcard::before{content:"";position:absolute;inset:9px;border:1px solid rgba(59,42,28,.16);border-radius:15px;pointer-events:none}
 .pcard .top{display:flex;justify-content:space-between;align-items:center}
 .pcard .top img{height:30px;width:auto}
-.pcard .top span{font-size:10px;letter-spacing:.24em;color:#E6C9A4;direction:ltr}
-.pcard h3{color:var(--cream);font-size:clamp(30px,3vw,40px);margin:26px 0 4px}
-.pcard .per{font-size:14px;color:rgba(251,248,243,.65)}
+.pcard .top span{font-size:10px;letter-spacing:.24em;color:var(--clay-d);direction:ltr}
+.pcard h3{color:var(--cocoa);font-size:clamp(30px,3vw,40px);margin:26px 0 4px}
+.pcard .per{font-size:14px;color:rgba(59,42,28,.65)}
 .holes{display:flex;gap:12px;margin:26px 0 24px;flex-wrap:wrap;direction:rtl}
-.hole{width:52px;height:52px;border-radius:50%;border:1.5px dashed rgba(251,248,243,.35);display:grid;place-items:center;position:relative}
+.hole{width:52px;height:52px;border-radius:50%;border:1.5px dashed rgba(59,42,28,.35);display:grid;place-items:center;position:relative}
 .hole img{width:78%;height:auto;object-fit:contain;opacity:0;transform:scale(1.6) rotate(-25deg);transition:opacity .35s,transform .5s cubic-bezier(.3,1.5,.5,1)}
-.hole.on{border:1.5px solid #E6C9A4;background:rgba(230,201,164,.12)}
+.hole.on{border:1.5px solid var(--cocoa);background:rgba(251,248,243,.45)}
 .hole.on img{opacity:1;transform:scale(1) rotate(-12deg)}
-.pcard .foot{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(251,248,243,.16);padding-top:16px}
+.pcard .foot{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(59,42,28,.18);padding-top:16px}
 .pcard .big{font-size:clamp(44px,5vw,64px);line-height:.9;direction:ltr}
-.pcard .big i{font-style:normal;font-size:.5em;color:#E6C9A4;margin-left:4px}
-.pcard .save{font-size:13px;color:#E6C9A4;min-height:1em}
+.pcard .big i{font-style:normal;font-size:.5em;color:var(--clay-d);margin-left:4px}
+.pcard .save{font-size:13px;color:var(--clay-d);min-height:1em}
 .pcta{margin-top:30px;text-align:center}
 /* gift */
 .gift{padding:var(--sec) 0;background:var(--latte);overflow:hidden}
@@ -479,7 +481,7 @@ footer img{height:26px;width:auto}
     </div>
     <div class="pcard-wrap rv d2">
       <div class="pcard" aria-hidden="true">
-        <div class="top"><img src="img/logo-cream.png" alt=""><span>PUNCH CARD</span></div>
+        <div class="top"><img src="img/logo-brown.png" alt=""><span>PUNCH CARD</span></div>
         <h3 id="pcTitle">כרטיסיה של 3</h3>
         <div class="per" id="pcPer">180 ₪ לטיפול</div>
         <div class="holes" id="holes"></div>
@@ -616,7 +618,7 @@ function pick(n){
   document.getElementById('pcTitle').textContent=d.t;document.getElementById('pcPer').textContent=d.per;
   document.getElementById('pcSave').textContent=d.save;document.getElementById('pcBig').innerHTML=d.price+'<i>₪</i>';
   const btn=document.getElementById('pcBtn');btn.textContent=d.btn;btn.href=wa(d.msg);
-  holes.innerHTML='';for(let i=0;i<5;i++){const h=document.createElement('span');h.className='hole';h.style.visibility=i<n?'visible':'hidden';h.innerHTML='<img src="img/logo-cream.png" alt="">';holes.appendChild(h);if(i<n)setTimeout(()=>h.classList.add('on'),180+i*140)}
+  holes.innerHTML='';for(let i=0;i<5;i++){const h=document.createElement('span');h.className='hole';h.style.visibility=i<n?'visible':'hidden';h.innerHTML='<img src="img/logo-brown.png" alt="">';holes.appendChild(h);if(i<n)setTimeout(()=>h.classList.add('on'),180+i*140)}
 }
 document.querySelectorAll('.prow').forEach(b=>b.onclick=()=>pick(+b.dataset.n));
 pick(3);
@@ -627,20 +629,20 @@ const syncCard=()=>{document.getElementById('cTo').textContent=gTo.value;documen
 const logoImg=new Image();logoImg.src='img/logo-brown.png';
 function wrapLines(ctx,text,max){const out=[];let line='';text.split(/\s+/).forEach(w=>{if(!w)return;const t=line?line+' '+w:w;if(ctx.measureText(t).width>max&&line){out.push(line);line=w}else line=t});if(line)out.push(line);return out}
 async function drawVoucher(){
-  await document.fonts.load('40px "TelAviv Brutalist"');
+  await document.fonts.load('40px "TelAviv Modernist"');
   const W=1600,H=1000,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   x.fillStyle='#FBF8F3';x.fillRect(0,0,W,H);
   x.strokeStyle='rgba(59,42,28,.22)';x.lineWidth=3;x.strokeRect(40,40,W-80,H-80);
   if(logoImg.complete&&logoImg.naturalWidth){const h=90,w=logoImg.naturalWidth*h/logoImg.naturalHeight;x.drawImage(logoImg,W-120-w,110,w,h)}
-  x.direction='ltr';x.textAlign='left';x.fillStyle='#9C7049';x.font='26px "TelAviv Brutalist"';x.fillText('G I F T   C A R D',120,160);
+  x.direction='ltr';x.textAlign='left';x.fillStyle='#9C7049';x.font='26px "TelAviv Modernist"';x.fillText('G I F T   C A R D',120,160);
   x.direction='rtl';x.textAlign='right';const R=W-120;
-  x.fillStyle='#3B2A1C';x.font='130px "TelAviv Brutalist"';x.fillText('שובר מתנה',R,400);
-  x.fillStyle='#8E7C6B';x.font='38px "TelAviv Brutalist"';x.fillText('רפואה סינית וטיפולי מגע',R,465);
-  let y=575;x.fillStyle='#3B2A1C';x.font='44px "TelAviv Brutalist"';
+  x.fillStyle='#3B2A1C';x.font='130px "TelAviv Modernist"';x.fillText('שובר מתנה',R,400);
+  x.fillStyle='#8E7C6B';x.font='38px "TelAviv Modernist"';x.fillText('רפואה סינית וטיפולי מגע',R,465);
+  let y=575;x.fillStyle='#3B2A1C';x.font='44px "TelAviv Modernist"';
   wrapLines(x,gMsg.value.trim(),W-240).slice(0,3).forEach(l=>{x.fillText(l,R,y);y+=60});
-  const line=(label,val,yy)=>{x.fillStyle='#8E7C6B';x.font='34px "TelAviv Brutalist"';x.fillText(label,R,yy);const lw=x.measureText(label).width;x.fillStyle='#3B2A1C';x.font='46px "TelAviv Brutalist"';x.fillText(val,R-lw-24,yy);x.strokeStyle='rgba(59,42,28,.25)';x.lineWidth=2;x.beginPath();x.moveTo(120,yy+18);x.lineTo(R,yy+18);x.stroke()};
+  const line=(label,val,yy)=>{x.fillStyle='#8E7C6B';x.font='34px "TelAviv Modernist"';x.fillText(label,R,yy);const lw=x.measureText(label).width;x.fillStyle='#3B2A1C';x.font='46px "TelAviv Modernist"';x.fillText(val,R-lw-24,yy);x.strokeStyle='rgba(59,42,28,.25)';x.lineWidth=2;x.beginPath();x.moveTo(120,yy+18);x.lineTo(R,yy+18);x.stroke()};
   line('עבור',gTo.value.trim(),760);line('מאת',gFrom.value.trim(),845);
-  x.direction='ltr';x.textAlign='left';x.fillStyle='#8E7C6B';x.font='26px "TelAviv Brutalist"';x.fillText('054-2254120  ·  Migdal HaEmek',120,925);
+  x.direction='ltr';x.textAlign='left';x.fillStyle='#8E7C6B';x.font='26px "TelAviv Modernist"';x.fillText('054-2254120  ·  Migdal HaEmek',120,925);
   return new Promise(r=>c.toBlob(r,'image/jpeg',.92));
 }
 window.drawVoucher=drawVoucher;
